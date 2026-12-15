@@ -1,0 +1,4 @@
+# Use only the website’s own HTML layout and stylesheet.
+theme: null
+url: "https://www.manuelschlierf.info"
+baseurl: ""

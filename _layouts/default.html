@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+{% if page.robots %}    <meta name="robots" content="{{ page.robots }}">
+{% else %}    <link rel="canonical" href="{{ page.canonical }}">
+{% endif %}    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/assets/css/style.css">
+  </head>
+  <body>
+    <!-- Shared header. -->
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="name" href="/">
+        <img src="/favicon.svg" width="38" height="38" alt="">
+        Manuel Schlierf
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="/publications-and-preprints/"{% if page.url == "/publications-and-preprints/" %} aria-current="page"{% elsif page.url == "/publications-and-preprints/detailed-ai-declarations/" %} class="current-section"{% endif %}>Publications and Preprints</a></li>
+          <li><a href="/talks/"{% if page.url == "/talks/" %} aria-current="page"{% endif %}>Talks</a></li>
+          <li><a href="/teaching/"{% if page.url == "/teaching/" %} aria-current="page"{% endif %}>Teaching</a></li>
+          <li><a href="/workshops/"{% if page.url == "/workshops/" %} aria-current="page"{% endif %}>Workshops</a></li>
+          <li><a href="/cv/"{% if page.url == "/cv/" %} aria-current="page"{% endif %}>CV</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- End shared header. -->
+
+    <main id="main"{% if page.url == "/" %} class="home"{% endif %} tabindex="-1">
+{{ content }}    </main>
+
+    <!-- Shared footer. -->
+    <footer class="site-footer">
+      <p>Email: <a href="https://mailhide.io/e/2lW3tQdz">math(at)m............f.info</a></p>
+      <p>
+        <a href="/legal-notice-and-privacy-policy/"{% if page.url == "/legal-notice-and-privacy-policy/" %} aria-current="page"{% endif %}>Legal Notice &amp; Privacy Policy</a>
+      </p>
+      <ul class="profiles" aria-label="Academic profiles">
+        <li><a href="https://scholar.google.com/citations?user=FKsmQNgAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://www.researchgate.net/profile/Manuel-Schlierf">ResearchGate</a></li>
+        <li><a href="https://mathscinet.ams.org/mathscinet/author?authorId=1592272">MathSciNet</a></li>
+        <li><a href="https://arxiv.org/a/0009-0008-5453-2084.html">arXiv</a></li>
+      </ul>
+    </footer>
+    <!-- End shared footer. -->
+  </body>
+</html>
