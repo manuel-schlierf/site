@@ -255,7 +255,11 @@ section + section, article + article { margin-top: var(--section); }
 
 .event-info { margin-bottom: 0.5rem; }
 .speakers li { margin-top: 0.9rem; }
-.speakers cite { display: block; }
+.speakers summary { cursor: pointer; }
+.speakers summary small {
+    color: var(--muted);
+    margin-left: 0.4em;
+}
 
 @media screen and (max-width: 60rem) {
   .site-header, .site-footer { flex-direction: column; }
