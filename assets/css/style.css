@@ -170,7 +170,7 @@ section + section, article + article { margin-top: var(--section); }
   font-size: clamp(2.25rem, 1.85rem + 1.2vw, 2.625rem);
 }
 
-.position { color: var(--muted); text-wrap: pretty; }
+.position, .research-interests { text-wrap: pretty; color: var(--muted); }
 .separator { margin-inline: 0.3em; }
 
 .portrait {
@@ -181,7 +181,8 @@ section + section, article + article { margin-top: var(--section); }
   border-radius: 0.15rem;
 }
 
-.home-profiles h2 { margin-bottom: 0.35rem; }
+.home-sidebar h2 { margin-bottom: 0.35rem; }
+.home-sidebar section + section { margin-top: 1.25rem; }
 
 @media (min-width: 51rem) {
   .home {
@@ -194,13 +195,14 @@ section + section, article + article { margin-top: var(--section); }
 
   .portrait { grid-area: 1 / 2 / 3; width: 100%; margin-top: 0.3rem; }
   .biography { grid-area: 2 / 1 / 4; margin-top: var(--section); }
-  .home-profiles { grid-area: 3 / 2; padding-top: 1.25rem; }
-  .home-profiles .profiles {
+  .home-sidebar { grid-area: 3 / 2; padding-top: 1.25rem; }
+  .home-sidebar .profiles {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 0 0.5rem;
     font-size: 0.9375rem;
   }
+  .home-sidebar address { font-size: 0.9375rem; }
 }
 
 /* Publications and the nested declaration */
@@ -271,7 +273,7 @@ section + section, article + article { margin-top: var(--section); }
 @media screen and (max-width: 39rem) {
   .identity { text-align: center; }
   .role { display: block; }
-  .separator { display: none; }
+  .position .separator { display: none; }  
   .position { text-wrap: balance; }
   nav ul { column-gap: 1.1rem; }
   nav a { font-size: 0.9375rem; }
@@ -308,8 +310,8 @@ section + section, article + article { margin-top: var(--section); }
   .site-header { padding: 0 0 0.35rem; margin-bottom: 1rem; }
   .name { font-size: 12pt; }
   main, .home { display: block; max-width: none; margin: 0; }
-  .biography, .home-profiles { margin-top: 1rem; padding: 0; }
-  .home-profiles .profiles { display: flex; gap: 1rem; }
+  .biography, .home-sidebar { margin-top: 1rem; padding: 0; }
+  .home-sidebar .profiles { display: flex; gap: 1rem; }
   h1, .home h1 { font-size: 20pt; margin-bottom: 1rem; }
   h2 { font-size: 15pt; }
   h1, h2, h3, .event-info { break-after: avoid; }
